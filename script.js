@@ -35,3 +35,20 @@ const copy=document.querySelector('.copy-email');if(copy){copy.addEventListener(
   window.setInterval(updateClock,1000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateClock();});
 })();
+
+/* Reveal internship photos as they enter the viewport; no hidden fallback. */
+(()=>{
+  if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const photos=document.querySelectorAll('#experience .photo-link');
+  const observer=new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(!entry.isIntersecting)return;
+      entry.target.classList.add('photo-visible');
+      observer.unobserve(entry.target);
+    });
+  },{threshold:0.12});
+  photos.forEach((photo,index)=>{
+    photo.style.setProperty('--photo-delay',((index%4)*75)+'ms');
+    observer.observe(photo);
+  });
+})();

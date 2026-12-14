@@ -21,3 +21,26 @@
 .clock-zone{font-size:9px;color:var(--muted);white-space:nowrap}
 .portrait-clock~strong{margin-top:16px}
 @media(max-width:700px){.portrait-clock{width:min(300px,100%)}}
+
+/* Internship photo gallery — staggered entry, subtle cinematic hover. */
+#experience .gallery{margin-top:38px;gap:18px;grid-auto-rows:1fr;align-items:stretch}
+#experience .photo-link{isolation:isolate;border-radius:12px;border-color:#385367;background:#0d1c2b;box-shadow:0 8px 24px #0003;transition:transform .35s cubic-bezier(.2,.75,.25,1),box-shadow .35s,border-color .35s}
+#experience .gallery .photo-link{display:flex;flex-direction:column;min-width:0}
+#experience .gallery .photo-link img{aspect-ratio:4/3;object-fit:cover;object-position:center;flex:0 0 auto}
+#experience .photo-link img{transition:transform .7s cubic-bezier(.2,.75,.25,1),filter .5s;filter:saturate(.95)}
+#experience .photo-link span{z-index:2;flex:1;padding:14px 15px;font-size:13px;font-weight:600;letter-spacing:.015em;background:linear-gradient(120deg,#122637,#0d1c2b);border-top:1px solid #385367;transition:color .3s}
+#experience .photo-link:after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,transparent 30%,#b6fbea25 49%,transparent 68%);transform:translateX(-125%);opacity:0}
+@media(hover:hover) and (pointer:fine){
+#experience .photo-link:hover{transform:translateY(-5px);border-color:#66e5c2;box-shadow:0 16px 38px #0006,0 0 18px #66e5c21c}
+#experience .photo-link:hover img{transform:scale(1.055);filter:saturate(1.08) contrast(1.03)}
+#experience .photo-link:hover span{color:var(--accent)}
+#experience .photo-link:hover:after{animation:internship-shine .8s ease-out both}
+}
+#experience .photo-link:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-color:var(--accent)}
+@keyframes internship-shine{0%{transform:translateX(-125%);opacity:0}20%{opacity:1}100%{transform:translateX(125%);opacity:0}}
+@keyframes internship-reveal{from{opacity:0;transform:translateY(20px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+#experience .photo-link.photo-visible{animation:internship-reveal .68s cubic-bezier(.2,.75,.25,1) both;animation-delay:var(--photo-delay,0ms)}
+#lightbox[open]{animation:internship-dialog-in .24s ease-out}
+@keyframes internship-dialog-in{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+@media(max-width:700px){#experience .gallery{margin-top:26px;gap:12px}#experience .photo-link span{font-size:12px;padding:10px 11px}}
+@media(prefers-reduced-motion:reduce){#experience .photo-link,#experience .photo-link img,#experience .photo-link:after,#lightbox[open]{animation:none!important;transition:none!important;transform:none!important}}
