@@ -12,3 +12,26 @@ if('IntersectionObserver' in window){const links=[...nav.querySelectorAll('a')];
 document.querySelector('#year').textContent=new Date().getFullYear();
 
 const copy=document.querySelector('.copy-email');if(copy){copy.addEventListener('click',async()=>{const status=document.querySelector('#copy-status');try{await navigator.clipboard.writeText(copy.dataset.email);status.textContent='Email copied.';}catch{status.textContent='Email: '+copy.dataset.email;}});}
+
+/* Current India Standard Time, independent of the visitor's time zone. */
+(()=>{
+  const display=document.getElementById('profile-clock');
+  const hour=document.getElementById('clock-hour');
+  const minute=document.getElementById('clock-minute');
+  const second=document.getElementById('clock-second');
+  if(!display||!hour||!minute||!second)return;
+  const formatter=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+  function updateClock(){
+    const now=new Date();
+    const parts=Object.fromEntries(formatter.formatToParts(now).map(p=>[p.type,p.value]));
+    const h=Number(parts.hour),m=Number(parts.minute),s=Number(parts.second);
+    hour.setAttribute('transform','rotate('+((h%12)*30+m*.5+s/120)+' 180 180)');
+    minute.setAttribute('transform','rotate('+(m*6+s*.1)+' 180 180)');
+    second.setAttribute('transform','rotate('+(s*6)+' 180 180)');
+    display.textContent=parts.hour+':'+parts.minute+':'+parts.second;
+    display.dateTime=display.textContent+'+05:30';
+  }
+  updateClock();
+  window.setInterval(updateClock,1000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateClock();});
+})();
